@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('jobbridge-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications | JobBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-sidebar" id="dashSidebar"></div>
+
+<main class="dash-main">
+  <div class="dash-topbar" id="dashTopbar"></div>
+
+  <div class="card p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-lg-6">
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input type="text" id="searchInput" class="form-control" placeholder="Search by job title or company...">
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <select class="form-select" id="filterStatus">
+          <option value="">All Status</option>
+          <option>Pending</option>
+          <option>Shortlisted</option>
+          <option>Hired</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3" id="appsList"></div>
+  <div id="appsEmptyState"></div>
+</main>
+
+<!-- ===== Application Detail Modal ===== -->
+<div class="modal fade" id="appDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Application Status</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="appDetailBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Withdraw Confirm Modal ===== -->
+<div class="modal fade" id="withdrawModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size:2.5rem;"></i>
+        <h5 class="fw-bold mt-3">Withdraw this application?</h5>
+        <p class="text-muted-soft">The recruiter will no longer see this application. This action cannot be undone.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger" id="confirmWithdrawBtn">Withdraw</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/layout.js"></script>
+<!-- dashboard specific script below -->
+<script src="../js/applicant-applications.js"></script>
+</body>
+</html>

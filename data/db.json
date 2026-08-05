@@ -1,0 +1,306 @@
+{
+  "users": [
+    {
+      "id": "rec-1",
+      "role": "recruiter",
+      "name": "Ananya Rao",
+      "company": "Nimbus Softworks",
+      "email": "ananya@nimbussoft.com",
+      "password": "Recruiter@123",
+      "phone": "9876543210",
+      "createdDate": "2026-05-01"
+    },
+    {
+      "id": "rec-2",
+      "role": "recruiter",
+      "name": "Karthik Iyer",
+      "company": "Vertex Cloud Labs",
+      "email": "karthik@vertexcloud.com",
+      "password": "Recruiter@123",
+      "phone": "9876500011",
+      "createdDate": "2026-05-03"
+    },
+    {
+      "id": "rec-3",
+      "role": "recruiter",
+      "name": "Priya Menon",
+      "company": "Skyline Analytics",
+      "email": "priya@skylineanalytics.com",
+      "password": "Recruiter@123",
+      "phone": "9876500022",
+      "createdDate": "2026-05-10"
+    },
+    {
+      "id": "app-1",
+      "role": "applicant",
+      "name": "Rahul Sharma",
+      "email": "rahul@example.com",
+      "password": "Applicant@123",
+      "phone": "9123456780",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "experience": "1-3 years",
+      "createdDate": "2026-05-15"
+    },
+    {
+      "id": "app-2",
+      "role": "applicant",
+      "name": "Sneha Patil",
+      "email": "sneha@example.com",
+      "password": "Applicant@123",
+      "phone": "9123456781",
+      "skills": [
+        "Figma",
+        "Prototyping"
+      ],
+      "experience": "2-4 years",
+      "createdDate": "2026-05-20"
+    },
+    {
+      "id": "qIr0V3IwBYs",
+      "createdDate": "2026-08-04",
+      "role": "applicant",
+      "name": "Sindhuja",
+      "email": "sindhuja@gmail.com",
+      "phone": "6384606750",
+      "password": "Sindhu17",
+      "skills": [],
+      "experience": "0-1 years"
+    },
+    {
+      "id": "4lGQSufLyjM",
+      "createdDate": "2026-08-04",
+      "role": "recruiter",
+      "name": "Indhuja",
+      "email": "indhuja@gmail.com",
+      "phone": "6384606750",
+      "password": "Indhu02",
+      "company": "G2 Tech Ltd"
+    },
+    {
+      "id": "q4gXID48eTg",
+      "createdDate": "2026-08-04",
+      "role": "applicant",
+      "name": "Devasree",
+      "email": "devasree@gmail.com",
+      "phone": "6384606750",
+      "password": "Sindhu17",
+      "agreedToTerms": true,
+      "skills": [],
+      "experience": "0-1 years",
+      "preferredCategory": "",
+      "location": "",
+      "linkedin": ""
+    },
+    {
+      "id": "SaNQfyWHSK8",
+      "createdDate": "2026-08-04",
+      "role": "applicant",
+      "name": "Kavitha",
+      "email": "kavitha@gmail.com",
+      "phone": "6578904321",
+      "password": "kavitha123",
+      "agreedToTerms": true,
+      "experience": "0-1 years",
+      "preferredCategory": "",
+      "location": ""
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1001",
+      "recruiterId": "rec-1",
+      "title": "Frontend Developer",
+      "company": "Nimbus Softworks",
+      "location": "Chennai, TN",
+      "type": "Full-time",
+      "category": "Information Technology",
+      "experience": "1-3 years",
+      "salaryMin": 450000,
+      "salaryMax": 750000,
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "jQuery"
+      ],
+      "description": "We are looking for a Frontend Developer to build responsive, accessible web interfaces for our SaaS products. You will work closely with designers and backend engineers to ship features end-to-end.",
+      "postedDate": "2026-07-02",
+      "status": "Active"
+    },
+    {
+      "id": "job-1002",
+      "recruiterId": "rec-1",
+      "title": "UI/UX Designer",
+      "company": "Nimbus Softworks",
+      "location": "Bengaluru, KA",
+      "type": "Full-time",
+      "category": "Design",
+      "experience": "2-4 years",
+      "salaryMin": 600000,
+      "salaryMax": 900000,
+      "skills": [
+        "Figma",
+        "Wireframing",
+        "User Research",
+        "Prototyping"
+      ],
+      "description": "Design intuitive experiences for our web and mobile applications. Own the design process from research to high-fidelity prototypes and collaborate with product and engineering teams.",
+      "postedDate": "2026-07-05",
+      "status": "Active",
+      "deleted": false
+    },
+    {
+      "id": "job-1003",
+      "recruiterId": "rec-2",
+      "title": "Backend Developer (Node.js)",
+      "company": "Vertex Cloud Labs",
+      "location": "Hyderabad, TS",
+      "type": "Full-time",
+      "category": "Information Technology",
+      "experience": "2-5 years",
+      "salaryMin": 700000,
+      "salaryMax": 1200000,
+      "skills": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "REST APIs"
+      ],
+      "description": "Design and build scalable backend services powering our cloud platform. Strong understanding of API design, databases and system performance required.",
+      "postedDate": "2026-06-28",
+      "status": "Active"
+    },
+    {
+      "id": "job-1004",
+      "recruiterId": "rec-2",
+      "title": "Digital Marketing Intern",
+      "company": "Vertex Cloud Labs",
+      "location": "Remote",
+      "type": "Internship",
+      "category": "Marketing",
+      "experience": "0-1 years",
+      "salaryMin": 120000,
+      "salaryMax": 180000,
+      "skills": [
+        "SEO",
+        "Content Writing",
+        "Social Media",
+        "Analytics"
+      ],
+      "description": "Support the marketing team with SEO research, content creation and social media campaigns. Great opportunity for someone starting out in digital marketing.",
+      "postedDate": "2026-07-10",
+      "status": "Active"
+    },
+    {
+      "id": "job-1005",
+      "recruiterId": "rec-3",
+      "title": "Data Analyst",
+      "company": "Skyline Analytics",
+      "location": "Pune, MH",
+      "type": "Full-time",
+      "category": "Data Science",
+      "experience": "1-3 years",
+      "salaryMin": 550000,
+      "salaryMax": 850000,
+      "skills": [
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Python"
+      ],
+      "description": "Analyse business data to generate actionable insights for stakeholders. Build dashboards and reports that drive decision making across teams.",
+      "postedDate": "2026-06-20",
+      "status": "Closed"
+    },
+    {
+      "id": "job-1006",
+      "recruiterId": "rec-3",
+      "title": "HR Executive",
+      "company": "Skyline Analytics",
+      "location": "Pune, MH",
+      "type": "Part-time",
+      "category": "Human Resources",
+      "experience": "1-2 years",
+      "salaryMin": 300000,
+      "salaryMax": 420000,
+      "skills": [
+        "Recruitment",
+        "Onboarding",
+        "Communication"
+      ],
+      "description": "Manage end-to-end recruitment cycles, onboarding and employee engagement activities for a growing analytics firm.",
+      "postedDate": "2026-07-14",
+      "status": "Active"
+    },
+    {
+      "title": "Full Stack Developer",
+      "company": "Nimbus Softworks",
+      "location": "Remote",
+      "type": "Full-time",
+      "category": "Information Technology",
+      "experience": "0-1 years",
+      "salaryMin": 40000,
+      "salaryMax": 70000,
+      "skills": [
+        "HTML",
+        "CSS",
+        "SQL",
+        "Javascript"
+      ],
+      "description": "We are looking for a Fullstack Developer to build responsive, accessible web interfaces for our SaaS products. You will work closely with designers and backend engineers to ship features end-to-end.",
+      "status": "Active",
+      "id": "MCLqi7-enBQ",
+      "recruiterId": "rec-1",
+      "postedDate": "2026-08-04",
+      "deleted": false
+    }
+  ],
+  "applications": [
+    {
+      "id": "appl-5001",
+      "jobId": "job-1001",
+      "applicantId": "app-1",
+      "applicantName": "Rahul Sharma",
+      "applicantEmail": "rahul@example.com",
+      "applicantPhone": "9123456780",
+      "coverLetter": "I have hands-on experience building responsive interfaces with Bootstrap and jQuery, and I'm excited about the opportunity to contribute to Nimbus Softworks.",
+      "resumeName": "Rahul_Sharma_Resume.pdf",
+      "resumeData": "",
+      "appliedDate": "2026-07-15",
+      "status": "Shortlisted"
+    },
+    {
+      "id": "appl-5002",
+      "jobId": "job-1002",
+      "applicantId": "app-2",
+      "applicantName": "Sneha Patil",
+      "applicantEmail": "sneha@example.com",
+      "applicantPhone": "9123456781",
+      "coverLetter": "As a UI/UX designer with a strong portfolio in prototyping and user research, I would love to bring my skills to your design team.",
+      "resumeName": "Sneha_Patil_Resume.pdf",
+      "resumeData": "",
+      "appliedDate": "2026-07-18",
+      "status": "Hired"
+    },
+    {
+      "id": "HXXJqoA5vec",
+      "jobId": "MCLqi7-enBQ",
+      "applicantId": "qIr0V3IwBYs",
+      "applicantName": "Sindhuja",
+      "applicantEmail": "sindhuja@gmail.com",
+      "applicantPhone": "6384606750",
+      "coverLetter": "Design and build scalable backend services powering our cloud platform. Strong understanding of API design, databases and system performance.",
+      "resumeName": "Control statements in JS 1.pdf",
+      "resumeData": "",
+      "appliedDate": "2026-08-04",
+      "status": "Hired"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,353 @@
+/* =========================================================
+   JobBridge - Design Tokens
+   Palette: deep navy (trust/corporate) + teal accent (growth)
+   Type: Sora (display) + Inter (body)
+   ========================================================= */
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-primary: #16305c;
+  --color-primary-dark: #0d1f3d;
+  --color-primary-light: #2b4c85;
+  --color-accent: #1ea896;
+  --color-accent-dark: #157e70;
+  --color-accent-soft: #e3f6f3;
+  --color-amber: #e8a13a;
+  --color-amber-soft: #fdf1de;
+  --color-danger: #d64b3f;
+  --color-danger-soft: #fbe6e3;
+  --color-text: #1c2531;
+  --color-text-muted: #66707d;
+  --color-border: #e3e7ee;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(22, 48, 92, 0.08);
+  --shadow-md: 0 8px 24px rgba(22, 48, 92, 0.10);
+  --shadow-lg: 0 16px 40px rgba(22, 48, 92, 0.14);
+  --sidebar-width: 260px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+  font-family: 'Sora', 'Inter', sans-serif;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+
+.text-accent { color: var(--color-accent) !important; }
+.text-muted-soft { color: var(--color-text-muted) !important; }
+.bg-accent-soft { background-color: var(--color-accent-soft); }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; padding: 0.55rem 1.15rem; }
+.btn-primary { background-color: var(--color-primary); border-color: var(--color-primary); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.btn-accent { background-color: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.btn-accent:hover { background-color: var(--color-accent-dark); border-color: var(--color-accent-dark); color: #fff; }
+.btn-outline-primary { color: var(--color-primary); border-color: var(--color-primary); }
+.btn-outline-primary:hover { background-color: var(--color-primary); border-color: var(--color-primary); }
+.btn-outline-accent { color: var(--color-accent-dark); border-color: var(--color-accent); }
+.btn-outline-accent:hover { background-color: var(--color-accent); color: #fff; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #9cc8ff; outline-offset: 2px;
+}
+
+/* ---------- Public Navbar ---------- */
+.navbar-public {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.brand-mark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--color-primary-dark);
+}
+.brand-mark .brand-dot { color: var(--color-accent); }
+
+/* ---------- Hero ---------- */
+.hero-section {
+  background: linear-gradient(155deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, var(--color-accent-dark) 130%);
+  color: #fff;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+}
+.hero-section .eyebrow {
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 700;
+  color: #9fe3d8;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+.hero-stat .num { font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; }
+.hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.75); }
+
+/* Flow / stepper graphic used on hero */
+.flow-graphic { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+.flow-step {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  min-width: 118px;
+  text-align: center;
+}
+.flow-step .flow-icon { font-size: 1.4rem; }
+.flow-step .flow-label { font-size: 0.78rem; margin-top: 0.25rem; color: rgba(255,255,255,0.85); }
+.flow-arrow { color: rgba(255,255,255,0.5); font-size: 1.3rem; padding: 0 0.4rem; }
+
+/* ---------- Cards ---------- */
+.card { border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.card-elevated { box-shadow: var(--shadow-md); border: none; }
+.feature-card { transition: transform .15s ease, box-shadow .15s ease; height: 100%; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.feature-icon-wrap {
+  width: 48px; height: 48px; border-radius: var(--radius-sm);
+  background: var(--color-accent-soft); color: var(--color-accent-dark);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+
+.job-card { border-radius: var(--radius-md); border: 1px solid var(--color-border); transition: box-shadow .15s ease, transform .15s ease; }
+.job-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.job-card .job-title { font-weight: 700; color: var(--color-primary-dark); }
+.job-card .company-name { color: var(--color-text-muted); font-size: 0.92rem; }
+.job-tag {
+  display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.25rem 0.6rem;
+  border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text-muted);
+}
+.job-type-badge { font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 999px; }
+.job-type-Full-time { background: var(--color-accent-soft); color: var(--color-accent-dark); }
+.job-type-Part-time { background: var(--color-amber-soft); color: #a06a12; }
+.job-type-Internship { background: #e7ecfb; color: #2c4ba0; }
+.job-type-Contract { background: #f1e6fb; color: #6c2ba0; }
+
+/* ---------- Status badges (application pipeline) ---------- */
+.status-badge { font-size: 0.75rem; font-weight: 700; padding: 0.32rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+.status-Pending { background: var(--color-amber-soft); color: #a06a12; }
+.status-Shortlisted { background: #e7ecfb; color: #2c4ba0; }
+.status-Hired { background: var(--color-accent-soft); color: var(--color-accent-dark); }
+.status-Rejected { background: var(--color-danger-soft); color: var(--color-danger); }
+
+/* Signature element: application pipeline stepper */
+.pipeline-stepper { display: flex; align-items: center; width: 100%; }
+.pipeline-stepper .p-step { flex: 1; text-align: center; position: relative; }
+.pipeline-stepper .p-dot {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--color-border); color: #fff;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 0.4rem; font-size: 0.8rem; font-weight: 700;
+  border: 3px solid var(--color-surface);
+}
+.pipeline-stepper .p-line {
+  position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: var(--color-border); z-index: 0;
+}
+.pipeline-stepper .p-step:first-child .p-line { display: none; }
+.pipeline-stepper .p-label { font-size: 0.72rem; color: var(--color-text-muted); font-weight: 600; }
+.pipeline-stepper .p-step.done .p-dot { background: var(--color-accent); }
+.pipeline-stepper .p-step.done .p-line { background: var(--color-accent); }
+.pipeline-stepper .p-step.current .p-dot { background: var(--color-primary); }
+.pipeline-stepper .p-step.rejected .p-dot { background: var(--color-danger); }
+.pipeline-stepper .p-step.rejected .p-line { background: var(--color-danger); }
+
+/* ---------- Auth (login/register) ---------- */
+.auth-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #1d3a68 0%, var(--color-primary-dark) 55%, #081227 100%);
+  display: flex; align-items: center;
+}
+.auth-card {
+  background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.auth-side {
+  background: linear-gradient(165deg, var(--color-accent-dark), var(--color-primary));
+  color: #fff; padding: 2.5rem;
+}
+.role-toggle .btn { flex: 1; }
+.invalid-feedback { font-weight: 500; }
+
+/* ---------- Dashboard shell ---------- */
+.dash-body { background-color: var(--color-bg); min-height: 100vh; }
+.dash-sidebar {
+  width: var(--sidebar-width);
+  background: var(--color-primary-dark);
+  min-height: 100vh;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  padding: 1.25rem 0.9rem;
+  z-index: 1030;
+  transition: transform .2s ease;
+}
+.dash-sidebar .brand-mark { color: #fff; padding: 0.4rem 0.6rem 1.2rem; }
+.dash-sidebar .brand-mark .brand-dot { color: #4fd6c3; }
+.dash-nav-link {
+  display: flex; align-items: center; gap: 0.7rem;
+  color: rgba(255,255,255,0.72); padding: 0.65rem 0.8rem; border-radius: var(--radius-sm);
+  font-weight: 600; font-size: 0.92rem; margin-bottom: 0.2rem;
+}
+.dash-nav-link i { width: 20px; text-align: center; }
+.dash-nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.dash-nav-link.active { background: var(--color-accent); color: #fff; }
+.dash-nav-section-label {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4);
+  padding: 1rem 0.8rem 0.35rem;
+}
+.dash-main { margin-left: var(--sidebar-width); padding: 1.5rem 1.75rem 3rem; }
+.dash-topbar {
+  background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;
+}
+.avatar-circle {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent-dark);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.sidebar-toggle-btn { display: none; }
+
+@media (max-width: 991.98px) {
+  .dash-sidebar { transform: translateX(-100%); }
+  .dash-sidebar.open { transform: translateX(0); }
+  .dash-main { margin-left: 0; padding: 1rem 1rem 3rem; }
+  .sidebar-toggle-btn { display: inline-flex; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1020; }
+  .sidebar-backdrop.show { display: block; }
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card { border-radius: var(--radius-md); padding: 1.25rem; border: 1px solid var(--color-border); background: var(--color-surface); }
+.stat-card .stat-icon {
+  width: 46px; height: 46px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.stat-card .stat-num { font-family: 'Sora', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--color-primary-dark); }
+.stat-card .stat-lbl { font-size: 0.82rem; color: var(--color-text-muted); font-weight: 600; }
+
+/* ---------- Tables ---------- */
+.table-modern thead { background: var(--color-bg); }
+.table-modern th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); font-weight: 700; border-bottom: 2px solid var(--color-border); }
+.table-modern td { vertical-align: middle; font-size: 0.9rem; }
+.table-modern tbody tr { border-bottom: 1px solid var(--color-border); }
+
+/* ---------- Empty state ---------- */
+.empty-state { text-align: center; padding: 3rem 1.5rem; color: var(--color-text-muted); }
+.empty-state i { font-size: 2.6rem; color: var(--color-border); margin-bottom: 0.75rem; display: block; }
+
+/* ---------- Utility ---------- */
+.section-title-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; font-weight: 700; color: var(--color-accent-dark); }
+.form-label { font-weight: 600; font-size: 0.88rem; color: var(--color-text); }
+.required-mark { color: var(--color-danger); }
+.form-control:focus, .form-select:focus { border-color: var(--color-accent); box-shadow: 0 0 0 0.2rem rgba(30,168,150,0.15); }
+.cursor-pointer { cursor: pointer; }
+
+footer.site-footer { background: var(--color-primary-dark); color: rgba(255,255,255,0.65); }
+footer.site-footer a { color: rgba(255,255,255,0.85); }
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle-btn {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .25s ease;
+}
+.theme-toggle-btn:hover { background: var(--color-accent-soft); color: var(--color-accent-dark); border-color: var(--color-accent); transform: rotate(18deg); }
+.theme-toggle-btn:active { transform: rotate(18deg) scale(0.92); }
+.theme-toggle-btn i { pointer-events: none; }
+.navbar-public .theme-toggle-btn { margin-left: 0.25rem; }
+
+/* ---------- Smooth theme transition ---------- */
+body, .card, .dash-sidebar, .dash-topbar, .navbar-public, .modal-content,
+.form-control, .form-select, .job-card, .stat-card, .job-tag, .status-badge,
+.job-type-badge, .table-modern, .auth-card, .dropdown-menu, .theme-toggle-btn {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+/* =========================================================
+   Dark theme — integrated with all UI components
+   ========================================================= */
+[data-theme="dark"] {
+  --color-bg: #0b1120;
+  --color-surface: #1e293b;
+  --color-primary: #38bdf8;
+  --color-primary-dark: #0284c7;
+  --color-primary-light: #7dd3fc;
+  --color-accent: #2dd4bf;
+  --color-accent-dark: #14b8a6;
+  --color-accent-soft: rgba(45, 212, 191, 0.15);
+  --color-amber: #fbbf24;
+  --color-amber-soft: rgba(251, 191, 36, 0.15);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.15);
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+}
+
+/* Dark mode specific component fixes for visibility */
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6, 
+[data-theme="dark"] .display-font,
+[data-theme="dark"] .stat-card .stat-num,
+[data-theme="dark"] .job-card .job-title {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .form-control, 
+[data-theme="dark"] .form-select {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #64748b;
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: #334155 !important;
+  color: #f1f5f9;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .modal-content {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .table-modern thead {
+  background-color: #0f172a;
+}
+
+[data-theme="dark"] .table-modern th,
+[data-theme="dark"] .table-modern td {
+  color: #f1f5f9;
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .job-tag {
+  background: #0f172a;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+/* Apply saved/preferred theme before first paint to avoid a flash of the wrong theme. */
+(function () {
+  try {
+    var t = localStorage.getItem('jobbridge-theme');
+    if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobBridge - Find Talent. Find Work.</title>
+<meta name="description" content="JobBridge is an online job portal connecting recruiters and applicants.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg navbar-public sticky-top py-3">
+  <div class="container">
+    <a class="brand-mark" href="index.html"><i class="bi bi-bootstrap-reboot brand-dot"></i> Job<span class="brand-dot">Bridge</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#how-it-works">How it works</a></li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="login">Log In</button>
+        </li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="register">Sign Up</button>
+        </li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero-section py-5 mb-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-2">Online Job Portal</div>
+        <h1 class="display-font fw-bold mb-3" style="font-size:2.6rem; color:#fff;">Where the right role <br>meets the right resume.</h1>
+        <p class="mb-4" style="color:rgba(255,255,255,0.82); font-size:1.05rem;">
+          JobBridge connects recruiters posting open roles with applicants searching for their next opportunity —
+          post jobs, apply in a few clicks, and track every application from one dashboard.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <button class="btn btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="register" data-role="applicant">
+            <i class="bi bi-person-badge me-1"></i> I'm looking for a job
+          </button>
+          <button class="btn btn-lg" style="background:#fff;color:var(--color-primary-dark);" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="register" data-role="recruiter">
+            <i class="bi bi-building me-1"></i> I'm hiring
+          </button>
+        </div>
+        <div class="row g-3">
+          <div class="col-4"><div class="hero-stat"><div class="num" id="statJobs">-</div><div class="lbl">Live jobs</div></div></div>
+          <div class="col-4"><div class="hero-stat"><div class="num" id="statCompanies">-</div><div class="lbl">Companies</div></div></div>
+          <div class="col-4"><div class="hero-stat"><div class="num" id="statApplicants">-</div><div class="lbl">Applicants</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="flow-graphic">
+          <div class="flow-step"><div class="flow-icon">🔎</div><div class="flow-label">Search jobs</div></div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step"><div class="flow-icon">📝</div><div class="flow-label">Apply</div></div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step"><div class="flow-icon">📋</div><div class="flow-label">Get shortlisted</div></div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step"><div class="flow-icon">🤝</div><div class="flow-label">Get hired</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" class="container py-4 mb-5">
+  <div class="text-center mb-5">
+    <div class="section-title-eyebrow">Why JobBridge</div>
+    <h2 class="display-font fw-bold">Everything both sides of hiring need</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card feature-card p-4">
+        <div class="feature-icon-wrap mb-3"><i class="bi bi-briefcase-fill"></i></div>
+        <h5 class="fw-bold">Post & manage jobs</h5>
+        <p class="text-muted-soft mb-0">Recruiters can add, edit, close or delete job listings in seconds, with full validation on every field.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card p-4">
+        <div class="feature-icon-wrap mb-3"><i class="bi bi-search"></i></div>
+        <h5 class="fw-bold">Search & filter</h5>
+        <p class="text-muted-soft mb-0">Applicants can search by keyword and filter by location, job type, category and experience level.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card feature-card p-4">
+        <div class="feature-icon-wrap mb-3"><i class="bi bi-kanban-fill"></i></div>
+        <h5 class="fw-bold">Track applications</h5>
+        <p class="text-muted-soft mb-0">Every application moves through a clear pipeline — Pending, Shortlisted, Hired or Rejected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how-it-works" class="bg-accent-soft py-5 mb-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <div class="section-title-eyebrow">Two dashboards, one platform</div>
+      <h2 class="display-font fw-bold">Built for recruiters and applicants</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="fw-bold mb-3"><i class="bi bi-building text-accent me-2"></i>Recruiter dashboard</h5>
+          <ul class="mb-0" style="line-height:2;">
+            <li>Post, edit and close job listings</li>
+            <li>View every applicant per job</li>
+            <li>Move applications through the hiring pipeline</li>
+            <li>See hiring stats at a glance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-accent me-2"></i>Applicant dashboard</h5>
+          <ul class="mb-0" style="line-height:2;">
+            <li>Search and filter live job openings</li>
+            <li>Apply with a cover letter & resume upload</li>
+            <li>Track the status of every application</li>
+            <li>Withdraw an application any time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer py-4">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="brand-mark" style="color:#fff;"><i class="bi bi-bootstrap-reboot brand-dot"></i> Job<span class="brand-dot">Bridge</span></div>
+    <small>&copy; 2026 JobBridge. </small>
+  </div>
+</footer>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content auth-card border-0">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" style="z-index:5;" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="row g-0">
+        <div class="col-md-5 auth-side d-none d-md-flex flex-column justify-content-center">
+          <i class="bi bi-bootstrap-reboot fs-1 mb-3"></i>
+          <h4 class="fw-bold text-white">Welcome to JobBridge</h4>
+          <p class="mb-0" style="color:rgba(255,255,255,0.85);">Sign in to manage your jobs and applications, or create a free account to get started.</p>
+        </div>
+        <div class="col-md-7">
+          <div class="p-4 p-md-5">
+
+            <!-- Login / Register toggle -->
+            <ul class="nav nav-pills mb-4 gap-2" id="authTabSwitch">
+              <li class="nav-item flex-fill"><button class="btn btn-outline-primary w-100" id="tabLoginBtn" type="button">Log In</button></li>
+              <li class="nav-item flex-fill"><button class="btn btn-outline-primary w-100" id="tabRegisterBtn" type="button">Sign Up</button></li>
+            </ul>
+
+            <!-- Role toggle -->
+            <div class="d-flex role-toggle gap-2 mb-4" id="roleToggle">
+              <button type="button" class="btn btn-outline-accent active" data-role="applicant"><i class="bi bi-person-badge me-1"></i>Applicant</button>
+              <button type="button" class="btn btn-outline-accent" data-role="recruiter"><i class="bi bi-building me-1"></i>Recruiter</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" novalidate>
+              <div id="loginAlert" class="alert alert-danger d-none py-2" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label">Email address <span class="required-mark">*</span></label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password <span class="required-mark">*</span></label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+              </div>
+              <button type="submit" class="btn btn-accent w-100 py-2">Log In</button>
+              <p class="text-center text-muted-soft mt-3 mb-0" style="font-size:0.85rem;">
+                Demo login — Recruiter: <strong>ananya@nimbussoft.com</strong> / Applicant: <strong>rahul@example.com</strong> (password: see README)
+              </p>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="d-none" novalidate>
+              <div id="registerAlert" class="alert alert-danger d-none py-2" role="alert"></div>
+              <div class="mb-3">
+                <label class="form-label">Full Name <span class="required-mark">*</span></label>
+                <input type="text" class="form-control" id="regName" placeholder="Your full name" required>
+              </div>
+              <div class="mb-3 d-none" id="regCompanyWrap">
+                <label class="form-label">Company Name <span class="required-mark">*</span></label>
+                <input type="text" class="form-control" id="regCompany" placeholder="Your company name">
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email address <span class="required-mark">*</span></label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone Number <span class="required-mark">*</span></label>
+                  <input type="tel" class="form-control" id="regPhone" placeholder="10-digit mobile number" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password <span class="required-mark">*</span></label>
+                  <input type="password" class="form-control" id="regPassword" placeholder="Min 6 chars, letters + numbers" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password <span class="required-mark">*</span></label>
+                  <input type="password" class="form-control" id="regConfirmPassword" placeholder="Re-enter password" required>
+                </div>
+              </div>
+
+              <!-- Applicant-only extra details -->
+              <div id="regApplicantExtra">
+                <hr class="my-3">
+                <div class="section-title-eyebrow mb-2">Your profile</div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Experience Level <span class="required-mark">*</span></label>
+                    <select class="form-select" id="regExperience">
+                      <option value="">Select experience</option>
+                      <option>0-1 years</option>
+                      <option>1-3 years</option>
+                      <option>2-4 years</option>
+                      <option>2-5 years</option>
+                      <option>5+ years</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Category</label>
+                    <select class="form-select" id="regPreferredCategory">
+                      <option value="">Any category</option>
+                      <option>Information Technology</option>
+                      <option>Design</option>
+                      <option>Marketing</option>
+                      <option>Data Science</option>
+                      <option>Human Resources</option>
+                      <option>Sales</option>
+                      <option>Finance</option>
+                      <option>Operations</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">City / Location</label>
+                    <input type="text" class="form-control" id="regLocation" placeholder="e.g. Bengaluru">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recruiter-only extra details -->
+              <div id="regRecruiterExtra" class="d-none">
+                <hr class="my-3">
+                <div class="section-title-eyebrow mb-2">Company profile</div>
+    
+                <div class="mb-3">
+                  <label class="form-label">Company Location / HQ</label>
+                  <input type="text" class="form-control" id="regCompanyLocation" placeholder="e.g. Chennai, Tamil Nadu">
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="regTerms">
+                <label class="form-check-label" for="regTerms" style="font-size:0.88rem;">
+                  I agree to the <a href="#" class="text-accent">Terms of Service</a> and <a href="#" class="text-accent">Privacy Policy</a> <span class="required-mark">*</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-accent w-100 py-2">Create Account</button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>
+</body>
+</html>
